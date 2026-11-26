@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finessefleet Foundation | Academic, Engineering &amp; Public Health Research</title>
+  <meta name="description" content="Finessefleet Foundation is a nonprofit organization advancing pan-India academic research across Computer Science, Electronics & Telecommunication, Material Science, Electrical Engineering, Public Health, and Basic Sciences." />
+
+  <!-- Google Fonts: Pure Sans-Serif (Inter & Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            sapphire: {
+              900: '#0A2540',
+              800: '#103456',
+              700: '#005A9C',
+              600: '#007CC3',
+              50: '#EDF6FC',
+            },
+            slatebg: '#F4F7FA',
+            amberaccent: '#E59819',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F4F7FA;
+      color: #0A2540;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Subtle enterprise card elevation */
+    .domain-card {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+    }
+    .domain-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px -8px rgba(10, 37, 64, 0.12);
+      border-color: #007CC3;
+    }
+
+    /* Filter pill states */
+    .filter-btn.active {
+      background-color: #0A2540;
+      color: #FFFFFF;
+      border-color: #0A2540;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sapphire-600 selection:text-white">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Lockup -->
+        <a href="#" class="flex items-center gap-3.5 focus:outline-none">
+          <div class="w-11 h-11 rounded-lg bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
+            <img
+              src="https://media.licdn.com/dms/image/v2/D560BAQF_q0riUmyk2g/company-logo_200_200/company-logo_200_200/0/1719255692389/finessefleet_logo?e=2147483647&v=beta&t=jCUC_4Bf_3Tjwt0xM57-G_kICgu1gmjYFtmM1nRufPk"
+              alt="Finessefleet Foundation Logo"
+              class="w-full h-full object-contain"
+              onerror="this.onerror=null; this.parentElement.classList.add('bg-sapphire-900'); this.parentElement.innerHTML='<span class=\'font-display font-bold text-white text-base tracking-tight\'>FF</span>';"
+            />
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display text-lg sm:text-xl font-bold tracking-tight text-sapphire-900 leading-none">
+              Finessefleet Foundation
+            </span>
+            <span class="text-xs font-medium text-slate-500 mt-1">
+              Academic Research &amp; Public Health
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-700">
+          <a href="#domains" class="hover:text-sapphire-600 transition-colors">Domains</a>
+          <a href="#mandate" class="hover:text-sapphire-600 transition-colors">Mandate</a>
+          <a href="#contact" class="hover:text-sapphire-600 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Action Link & Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-sapphire-600 hover:bg-sapphire-700 text-white text-sm font-semibold transition-colors">
+            <span>Connect</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg border border-slate-200 text-sapphire-900 hover:bg-slate-50 focus:outline-none">
+            <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-5 space-y-1">
+      <a href="#domains" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-sapphire-900 hover:bg-slate-50">Domains</a>
+      <a href="#mandate" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-sapphire-900 hover:bg-slate-50">Mandate</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-sapphire-600 hover:bg-slate-50">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative bg-sapphire-900 text-white overflow-hidden">
+    <!-- Subtle Interactive Geometric Lattice Canvas -->
+    <canvas id="lattice-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-45"></canvas>
+    <div class="absolute inset-0 bg-gradient-to-r from-sapphire-900 via-sapphire-900/90 to-sapphire-800/75 pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+      <div class="max-w-3xl space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wide text-sky-200">
+          <span class="w-2 h-2 rounded-full bg-amberaccent"></span>
+          <span>Nonprofit Academic &amp; Scientific Research Organization</span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.15]">
+          Advancing Pan-India Research Across Engineering, Basic Sciences &amp; Public Health
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+          Finessefleet Foundation fosters foundational scholarship, interdisciplinary research, and public-good initiatives across India—connecting academic inquiry in computing, electronics, materials, electrical systems, basic sciences, and population health.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <a href="#domains" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-sapphire-600 hover:bg-sapphire-700 text-white text-sm font-semibold transition-colors shadow-sm">
+            <span>Explore Research Domains</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <a href="#mandate" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-semibold transition-colors">
+            <span>Institutional Mandate</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Clean Domain Summary Strip -->
+      <div class="mt-14 pt-8 border-t border-white/15 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-xs">
+        <div class="bg-white/5 border border-white/10 rounded-lg px-3.5 py-3">
+          <span class="text-amberaccent font-semibold block">01</span>
+          <span class="text-white font-medium mt-0.5 block">Computer Science</span>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-lg px-3.5 py-3">
+          <span class="text-amberaccent font-semibold block">02</span>
+          <span class="text-white font-medium mt-0.5 block">Electronics &amp; Telecom</span>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-lg px-3.5 py-3">
+          <span class="text-amberaccent font-semibold block">03</span>
+          <span class="text-white font-medium mt-0.5 block">Material Science</span>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-lg px-3.5 py-3">
+          <span class="text-amberaccent font-semibold block">04</span>
+          <span class="text-white font-medium mt-0.5 block">Electrical Engineering</span>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-lg px-3.5 py-3">
+          <span class="text-amberaccent font-semibold block">05</span>
+          <span class="text-white font-medium mt-0.5 block">Public Health</span>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-lg px-3.5 py-3">
+          <span class="text-amberaccent font-semibold block">06</span>
+          <span class="text-white font-medium mt-0.5 block">Basic Sciences</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academic & Research Domains Section -->
+  <section id="domains" class="py-20 lg:py-24 bg-slatebg border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header & Category Filter -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div class="max-w-2xl space-y-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-sapphire-600 block">Academic &amp; Research Areas</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-sapphire-900 tracking-tight">
+            Core Disciplines
+          </h2>
+          <p class="text-slate-600 text-base leading-relaxed">
+            The Foundation supports foundational and interdisciplinary work across six core scientific, engineering, and public health domains.
+          </p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter Academic Domains">
+          <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-sapphire-900 transition-colors">
+            All Domains (6)
+          </button>
+          <button type="button" data-filter="engineering" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-sapphire-900 transition-colors">
+            Engineering &amp; Computing
+          </button>
+          <button type="button" data-filter="sciences-health" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-sapphire-900 transition-colors">
+            Sciences &amp; Public Health
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Domain Cards Grid -->
+      <div id="domains-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Institutional Mandate Section -->
+  <section id="mandate" class="py-20 lg:py-24 bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-3 mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-sapphire-600 block">Institutional Mandate</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-sapphire-900 tracking-tight">
+          Pan-India Scholarship &amp; Public-Good Focus
+        </h2>
+        <p class="text-slate-600 text-base leading-relaxed">
+          Finessefleet Foundation works with researchers, students, and academic institutions nationwide to strengthen fundamental knowledge and translate scientific inquiry into societal value.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Pillar 1 -->
+        <div class="rounded-xl bg-slatebg border border-slate-200/90 p-7 space-y-3">
+          <div class="w-10 h-10 rounded-lg bg-sapphire-50 text-sapphire-600 flex items-center justify-center font-display font-bold text-sm">
+            01
+          </div>
+          <h3 class="font-display text-xl font-bold text-sapphire-900">Academic Research</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Encouraging rigorous theoretical and experimental inquiry across core engineering disciplines and basic sciences.
+          </p>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="rounded-xl bg-slatebg border border-slate-200/90 p-7 space-y-3">
+          <div class="w-10 h-10 rounded-lg bg-sapphire-50 text-sapphire-600 flex items-center justify-center font-display font-bold text-sm">
+            02
+          </div>
+          <h3 class="font-display text-xl font-bold text-sapphire-900">Interdisciplinary Synthesis</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Connecting computational methods, electronics, materials, and power systems with preventive public health research.
+          </p>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="rounded-xl bg-slatebg border border-slate-200/90 p-7 space-y-3">
+          <div class="w-10 h-10 rounded-lg bg-sapphire-50 text-sapphire-600 flex items-center justify-center font-display font-bold text-sm">
+            03
+          </div>
+          <h3 class="font-display text-xl font-bold text-sapphire-900">Pan-India Collaboration</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Fostering open academic dialogue and institutional partnerships across universities and research communities throughout India.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Footer Section (Essential Details Only, No Forms) -->
+  <footer id="contact" class="bg-sapphire-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+        <!-- Brand & Address (Single Mention of Bangalore) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center overflow-hidden shrink-0">
+              <img
+                src="https://media.licdn.com/dms/image/v2/D560BAQF_q0riUmyk2g/company-logo_200_200/company-logo_200_200/0/1719255692389/finessefleet_logo?e=2147483647&v=beta&t=jCUC_4Bf_3Tjwt0xM57-G_kICgu1gmjYFtmM1nRufPk"
+                alt="Finessefleet Foundation Logo"
+                class="w-full h-full object-contain"
+                onerror="this.onerror=null; this.parentElement.classList.add('bg-sapphire-600'); this.parentElement.innerHTML='<span class=\'font-display font-bold text-white text-sm\'>FF</span>';"
+              />
+            </div>
+            <span class="font-display text-xl font-bold text-white">Finessefleet Foundation</span>
+          </div>
+
+          <address class="not-italic text-sm text-slate-300 leading-relaxed pt-1">
+            Sector III, HSR Layout, Bangalore 560102, Karnataka
+          </address>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <a href="mailto:secretariat@finessefleet.com" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sapphire-600 hover:bg-sapphire-700 text-white text-sm font-medium transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span>secretariat@finessefleet.com</span>
+            </a>
+            <button type="button" id="copy-email-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-medium text-slate-200 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Social Media Channels (@finessefleet) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Social Media</span>
+            <span class="text-xs font-semibold text-amberaccent">@finessefleet</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/finessefleet" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors flex flex-col gap-2">
+              <svg class="w-5 h-5 text-sky-300" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+              <div>
+                <span class="text-xs font-semibold text-white block">Facebook</span>
+                <span class="text-[11px] text-slate-400">@finessefleet</span>
+              </div>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/finessefleet" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors flex flex-col gap-2">
+              <svg class="w-5 h-5 text-sky-300" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+              <div>
+                <span class="text-xs font-semibold text-white block">Instagram</span>
+                <span class="text-[11px] text-slate-400">@finessefleet</span>
+              </div>
+            </a>
+
+            <!-- Twitter -->
+            <a href="https://twitter.com/finessefleet" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors flex flex-col gap-2">
+              <svg class="w-5 h-5 text-sky-300" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <div>
+                <span class="text-xs font-semibold text-white block">Twitter</span>
+                <span class="text-[11px] text-slate-400">@finessefleet</span>
+              </div>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/company/finessefleet" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors flex flex-col gap-2">
+              <svg class="w-5 h-5 text-sky-300" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              <div>
+                <span class="text-xs font-semibold text-white block">LinkedIn</span>
+                <span class="text-[11px] text-slate-400">@finessefleet</span>
+              </div>
+            </a>
+
+            <!-- YouTube -->
+            <a href="https://www.youtube.com/@finessefleet" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors flex flex-col gap-2">
+              <svg class="w-5 h-5 text-sky-300" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <div>
+                <span class="text-xs font-semibold text-white block">YouTube</span>
+                <span class="text-[11px] text-slate-400">@finessefleet</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div>&copy; Finessefleet Foundation. All rights reserved.</div>
+        <div class="flex items-center gap-6">
+          <a href="#domains" class="hover:text-white transition-colors">Domains</a>
+          <a href="#mandate" class="hover:text-white transition-colors">Mandate</a>
+          <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Domain Detail Modal -->
+  <div id="domain-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sapphire-900/75 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto border border-slate-200 shadow-2xl">
+      <div class="px-6 sm:px-8 py-5 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <span id="modal-tag" class="text-xs font-bold uppercase tracking-wider text-sapphire-600 block"></span>
+          <h3 id="modal-title" class="font-display text-2xl font-bold text-sapphire-900 mt-0.5"></h3>
+        </div>
+        <button id="close-modal-btn" aria-label="Close modal" class="p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 sm:p-8 space-y-6">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-sapphire-900 text-white text-xs font-medium shadow-xl border border-white/15">
+    <span class="w-2 h-2 rounded-full bg-amberaccent"></span>
+    <span id="toast-msg">Copied secretariat@finessefleet.com</span>
+  </div>
+
+  <script>
+    const DOMAINS = [
+      {
+        id: 'computer-science',
+        category: 'engineering',
+        tag: 'Engineering & Computing',
+        title: 'Computer Science',
+        summary: 'Foundational algorithms, computing systems, scientific data infrastructure, and trustworthy artificial intelligence.',
+        focusAreas: [
+          'Theoretical computer science, algorithms, and formal methods',
+          'Scientific computing, data systems, and interpretable AI',
+          'Open computational tools for research and public interest'
+        ],
+        intersections: 'Supports epidemiological modeling in Public Health and numerical simulation across Basic Sciences.'
+      },
+      {
+        id: 'electronics-telecom',
+        category: 'engineering',
+        tag: 'Engineering & Computing',
+        title: 'Electronics & Telecommunication',
+        summary: 'Communication systems, signal processing, low-power embedded hardware, and sensor instrumentation.',
+        focusAreas: [
+          'Wireless communication architectures and network protocols',
+          'Digital signal processing, RF engineering, and edge hardware',
+          'Precision sensing and diagnostic instrumentation'
+        ],
+        intersections: 'Connects with Electrical Engineering and Public Health in field telemetry and medical sensing.'
+      },
+      {
+        id: 'material-science',
+        category: 'sciences-health',
+        tag: 'Sciences & Public Health',
+        title: 'Material Science',
+        summary: 'Functional materials, nanoscale characterization, energy storage compounds, and biocompatible substrates.',
+        focusAreas: [
+          'Materials for clean energy conversion and storage',
+          'Semiconductor materials, thin films, and nanoscale structures',
+          'Biocompatible materials for healthcare applications'
+        ],
+        intersections: 'Links fundamental physics and chemistry in Basic Sciences with Electrical and Electronics Engineering.'
+      },
+      {
+        id: 'electrical-engineering',
+        category: 'engineering',
+        tag: 'Engineering & Computing',
+        title: 'Electrical Engineering',
+        summary: 'Electrical power systems, renewable grid integration, power electronics, and control engineering.',
+        focusAreas: [
+          'Smart grids, microgrids, and renewable energy integration',
+          'High-efficiency power electronics and energy storage systems',
+          'Control theory, automation, and grid reliability'
+        ],
+        intersections: 'Collaborates with Material Science and Computer Science on energy storage and intelligent grids.'
+      },
+      {
+        id: 'public-health',
+        category: 'sciences-health',
+        tag: 'Sciences & Public Health',
+        title: 'Public Health',
+        summary: 'Epidemiological inquiry, preventive health systems, environmental health, and community well-being.',
+        focusAreas: [
+          'Epidemiology and population health surveillance',
+          'Preventive healthcare frameworks and primary care access',
+          'Environmental determinants of health and nutrition'
+        ],
+        intersections: 'Integrates analytical methods from Computer Science and sensing tools from Electronics.'
+      },
+      {
+        id: 'basic-sciences',
+        category: 'sciences-health',
+        tag: 'Sciences & Public Health',
+        title: 'Basic Sciences',
+        summary: 'Fundamental inquiry across physics, chemistry, biological sciences, and applied mathematics.',
+        focusAreas: [
+          'Theoretical and experimental physics',
+          'Chemical sciences, molecular structure, and reaction dynamics',
+          'Biological sciences and mathematical modeling'
+        ],
+        intersections: 'Provides the foundational principles informing Material Science, Engineering, and Public Health.'
+      }
+    ];
+
+    const grid = document.getElementById('domains-grid');
+    const modal = document.getElementById('domain-modal');
+    const modalTag = document.getElementById('modal-tag');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+
+    function renderCards(filter = 'all') {
+      const items = filter === 'all' ? DOMAINS : DOMAINS.filter(d => d.category === filter);
+      grid.innerHTML = items.map((domain, index) => `
+        <article class="domain-card bg-white rounded-xl border border-slate-200/90 p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-sapphire-600">${domain.tag}</span>
+              <span class="text-xs font-bold text-slate-400">0${index + 1}</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-sapphire-900">
+              ${domain.title}
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              ${domain.summary}
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100">
+            <button type="button" data-id="${domain.id}" class="open-domain-btn inline-flex items-center gap-1.5 text-sm font-semibold text-sapphire-600 hover:text-sapphire-900 transition-colors">
+              <span>View Scope</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.open-domain-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const domain = DOMAINS.find(d => d.id === btn.dataset.id);
+          if (domain) openModal(domain);
+        });
+      });
+    }
+
+    function openModal(domain) {
+      modalTag.textContent = domain.tag;
+      modalTitle.textContent = domain.title;
+      modalBody.innerHTML = `
+        <p class="text-slate-700 text-base leading-relaxed">
+          ${domain.summary}
+        </p>
+
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Key Focus Areas</h4>
+          <ul class="space-y-2.5">
+            ${domain.focusAreas.map(item => `
+              <li class="flex items-start gap-3 p-3.5 rounded-lg bg-slatebg border border-slate-200/80 text-sm text-sapphire-900">
+                <span class="w-1.5 h-1.5 rounded-full bg-sapphire-600 mt-2 shrink-0"></span>
+                <span>${item}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-xl bg-sapphire-50 border border-sapphire-600/15 space-y-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-sapphire-700 block">Interdisciplinary Alignment</span>
+          <p class="text-sm text-sapphire-900/90 leading-relaxed">
+            ${domain.intersections}
+          </p>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    // Filter Controls
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCards(btn.dataset.filter);
+      });
+    });
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Copy Email Action
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const toast = document.getElementById('toast');
+    let toastTimeout = null;
+
+    copyEmailBtn.addEventListener('click', () => {
+      const temp = document.createElement('textarea');
+      temp.value = 'secretariat@finessefleet.com';
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'absolute';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2500);
+      } catch (err) {}
+      document.body.removeChild(temp);
+    });
+
+    // Subtle Geometric Lattice Background in Hero
+    (function initLattice() {
+      const canvas = document.getElementById('lattice-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height, nodes = [];
+
+      function resize() {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+        const count = Math.min(34, Math.floor((width * height) / 28000));
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          a.x += a.vx;
+          a.y += a.vy;
+          if (a.x < 0 || a.x > width) a.vx *= -1;
+          if (a.y < 0 || a.y > height) a.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, 2, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(125, 211, 252, 0.55)';
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist < 150) {
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.strokeStyle = `rgba(125, 211, 252, ${0.18 * (1 - dist / 150)})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      animate();
+    })();
+
+    // Initialize Cards
+    renderCards();
+  </script>
+</body>
+</html>
