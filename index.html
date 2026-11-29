@@ -62,6 +62,14 @@
       background-color: #0A2540;
       color: #FFFFFF;
       border-color: #0A2540;
+
+   /* Subtle focus ring for editable citation cells */
+    [contenteditable="true"]:focus {
+      outline: 2px solid #007CC3;
+      outline-offset: -2px;
+      background-color: #EDF6FC;
+      border-radius: 4px;
+      
     }
   </style>
 <style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-12{margin-bottom:3rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-14{margin-top:3.5rem}.mt-2{margin-top:0.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-2{height:0.5rem}.h-20{height:5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-full{height:100%}.h-1\.5{height:0.375rem}.max-h-\[88vh\]{max-height:88vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-2{width:0.5rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-full{width:100%}.w-1\.5{width:0.375rem}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.shrink-0{flex-shrink:0}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-10{gap:2.5rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-slate-200\/90{border-color:rgb(226 232 240 / 0.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-sapphire-600\/15{border-color:rgb(0 124 195 / 0.15)}.bg-amberaccent{--tw-bg-opacity:1;background-color:rgb(229 152 25 / var(--tw-bg-opacity, 1))}.bg-sapphire-50{--tw-bg-opacity:1;background-color:rgb(237 246 252 / var(--tw-bg-opacity, 1))}.bg-sapphire-600{--tw-bg-opacity:1;background-color:rgb(0 124 195 / var(--tw-bg-opacity, 1))}.bg-sapphire-900{--tw-bg-opacity:1;background-color:rgb(10 37 64 / var(--tw-bg-opacity, 1))}.bg-sapphire-900\/75{background-color:rgb(10 37 64 / 0.75)}.bg-slatebg{--tw-bg-opacity:1;background-color:rgb(244 247 250 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-\[\#0A66C2\]\/10{background-color:rgb(10 102 194 / 0.1)}.bg-\[\#1877F2\]\/10{background-color:rgb(24 119 242 / 0.1)}.bg-\[\#E4405F\]\/10{background-color:rgb(228 64 95 / 0.1)}.bg-\[\#FF0000\]\/10{background-color:rgb(255 0 0 / 0.1)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-sapphire-900{--tw-gradient-from:#0A2540 var(--tw-gradient-from-position);--tw-gradient-to:rgb(10 37 64 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-sapphire-900\/90{--tw-gradient-to:rgb(10 37 64 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(10 37 64 / 0.9) var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-sapphire-800\/75{--tw-gradient-to:rgb(16 52 86 / 0.75) var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-12{padding-bottom:3rem}.pb-5{padding-bottom:1.25rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-8{padding-top:2rem}.pt-4{padding-top:1rem}.pl-1{padding-left:0.25rem}.font-display{font-family:Plus Jakarta Sans, Inter, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.not-italic{font-style:normal}.leading-\[1\.15\]{line-height:1.15}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-amberaccent{--tw-text-opacity:1;color:rgb(229 152 25 / var(--tw-text-opacity, 1))}.text-sapphire-600{--tw-text-opacity:1;color:rgb(0 124 195 / var(--tw-text-opacity, 1))}.text-sapphire-900{--tw-text-opacity:1;color:rgb(10 37 64 / var(--tw-text-opacity, 1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253 / var(--tw-text-opacity, 1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-sapphire-700{--tw-text-opacity:1;color:rgb(0 90 156 / var(--tw-text-opacity, 1))}.text-sapphire-900\/90{color:rgb(10 37 64 / 0.9)}.text-\[\#0A66C2\]{--tw-text-opacity:1;color:rgb(10 102 194 / var(--tw-text-opacity, 1))}.text-\[\#1877F2\]{--tw-text-opacity:1;color:rgb(24 119 242 / var(--tw-text-opacity, 1))}.text-\[\#E4405F\]{--tw-text-opacity:1;color:rgb(228 64 95 / var(--tw-text-opacity, 1))}.text-\[\#FF0000\]{--tw-text-opacity:1;color:rgb(255 0 0 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-45{opacity:0.45}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-sapphire-600 *::selection{--tw-bg-opacity:1;background-color:rgb(0 124 195 / var(--tw-bg-opacity, 1))}.selection\:text-white *::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.selection\:bg-sapphire-600::selection{--tw-bg-opacity:1;background-color:rgb(0 124 195 / var(--tw-bg-opacity, 1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:border-sapphire-900:hover{--tw-border-opacity:1;border-color:rgb(10 37 64 / var(--tw-border-opacity, 1))}.hover\:bg-sapphire-700:hover{--tw-bg-opacity:1;background-color:rgb(0 90 156 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/10:hover{background-color:rgb(255 255 255 / 0.1)}.hover\:bg-white\/15:hover{background-color:rgb(255 255 255 / 0.15)}.hover\:bg-\[\#0A66C2\]\/20:hover{background-color:rgb(10 102 194 / 0.2)}.hover\:bg-\[\#1877F2\]\/20:hover{background-color:rgb(24 119 242 / 0.2)}.hover\:bg-\[\#E4405F\]\/20:hover{background-color:rgb(228 64 95 / 0.2)}.hover\:bg-\[\#FF0000\]\/20:hover{background-color:rgb(255 0 0 / 0.2)}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:text-sapphire-600:hover{--tw-text-opacity:1;color:rgb(0 124 195 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-sapphire-900:hover{--tw-text-opacity:1;color:rgb(10 37 64 / var(--tw-text-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:inline-flex{display:inline-flex}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-end{align-items:flex-end}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:py-24{padding-top:6rem;padding-bottom:6rem}.lg\:py-28{padding-top:7rem;padding-bottom:7rem}}</style></head>
@@ -393,6 +401,230 @@
     </div>
   </section>
 
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <!-- Minimal Page Title -->
+    <div class="mb-6 flex items-center justify-between border-b border-[#DCE4EE] pb-4">
+      <div class="flex items-center gap-3">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#E59819]" aria-hidden="true"></span>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0A2540]">
+          Publications
+        </h1>
+      </div>
+
+    </div>
+
+    <!-- Minimal Two-Column Publications Table -->
+    <div class="bg-white border border-[#DCE4EE] rounded-xl shadow-sm overflow-x-auto">
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr class="bg-[#0A2540] text-white text-xs sm:text-sm font-semibold tracking-wide">
+            <th scope="col" class="py-3.5 px-4 sm:px-6 w-24 sm:w-28 border-b border-[#0A2540]">
+              Sl. No.
+            </th>
+            <th scope="col" class="py-3.5 px-4 sm:px-6 border-b border-[#0A2540]">
+              Citation
+            </th>
+          </tr>
+        </thead>
+        <tbody id="publications-tbody" class="divide-y divide-[#DCE4EE] text-sm text-[#0A2540]">
+          <tr>
+            <td colspan="2" class="py-6 px-4 sm:px-6 text-center text-xs sm:text-sm text-[#005A9C]">
+              Loading publications...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    /**
+     * Parses CSV text into rows of string fields while handling quoted values,
+     * escaped quotes (""), commas and newlines inside quotes, CRLF/LF, and blank lines.
+     */
+    function parseCsvRows(csvText) {
+      const rows = [];
+      let currentRow = [];
+      let currentField = '';
+      let inQuotes = false;
+
+      // Strip UTF-8 BOM if present
+      const normalizedText = csvText.replace(/^\uFEFF/, '');
+
+      for (let i = 0; i < normalizedText.length; i++) {
+        const char = normalizedText[i];
+        const nextChar = normalizedText[i + 1];
+
+        if (inQuotes) {
+          if (char === '"' && nextChar === '"') {
+            currentField += '"';
+            i++; // Skip escaped quote
+          } else if (char === '"') {
+            inQuotes = false;
+          } else {
+            currentField += char;
+          }
+        } else {
+          if (char === '"') {
+            inQuotes = true;
+          } else if (char === ',') {
+            currentRow.push(currentField);
+            currentField = '';
+          } else if (char === '\r' && nextChar === '\n') {
+            currentRow.push(currentField);
+            rows.push(currentRow);
+            currentRow = [];
+            currentField = '';
+            i++; // Skip LF of CRLF
+          } else if (char === '\n' || char === '\r') {
+            currentRow.push(currentField);
+            rows.push(currentRow);
+            currentRow = [];
+            currentField = '';
+          } else {
+            currentField += char;
+          }
+        }
+      }
+
+      // Flush final field/row if non-empty
+      if (currentField.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentField);
+        rows.push(currentRow);
+      }
+
+      // Filter out completely empty rows
+      return rows.filter(row => row.some(cell => cell.trim().length > 0));
+    }
+
+    /**
+     * Normalizes parsed CSV rows into { slNo, citation } entries.
+     * Supports either a single citation column or two columns (Sl. No., Citation),
+     * skipping an optional header row and assigning sequential numbers when needed.
+     */
+    function extractCitations(rows) {
+      if (!Array.isArray(rows) || rows.length === 0) {
+        return [];
+      }
+
+      let startIndex = 0;
+      const firstRowCol0 = (rows[0][0] || '').trim().toLowerCase();
+      const firstRowCol1 = (rows[0][1] || '').trim().toLowerCase();
+      const isHeaderRow =
+        (firstRowCol0 === 'sl. no.' || firstRowCol0 === 'sl no' || firstRowCol0 === 'sl_no' || firstRowCol0 === 's.no' || firstRowCol0 === 'no') &&
+        (firstRowCol1 === 'citation' || firstRowCol1 === 'citations');
+
+      if (isHeaderRow || (rows[0].length === 1 && firstRowCol0 === 'citation')) {
+        startIndex = 1;
+      }
+
+      const entries = [];
+      for (let i = startIndex; i < rows.length; i++) {
+        const row = rows[i];
+        const col0 = (row[0] || '').trim();
+        const col1 = (row[1] || '').trim();
+
+        let slNo = String(entries.length + 1);
+        let citation = '';
+
+        if (row.length >= 2 && col1.length > 0) {
+          citation = col1;
+          if (col0.length > 0 && /^\d+$/.test(col0)) {
+            slNo = col0;
+          }
+        } else if (col0.length > 0) {
+          citation = col0;
+        }
+
+        if (citation.length > 0) {
+          entries.push({ slNo, citation });
+        }
+      }
+
+      return entries;
+    }
+
+    /**
+     * Renders a single minimal status/empty row inside the table body.
+     */
+    function renderStatusRow(tbody, message, isError) {
+      tbody.innerHTML = '';
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 2;
+      td.className = isError
+        ? 'py-6 px-4 sm:px-6 text-center text-xs sm:text-sm text-[#0A2540] font-medium'
+        : 'py-6 px-4 sm:px-6 text-center text-xs sm:text-sm text-[#005A9C]';
+      td.textContent = message;
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    }
+
+    /**
+     * Fetches ./publications.csv via relative path for GitHub Pages and populates the table.
+     */
+    (async function loadPublicationsFromCsv() {
+      const tbody = document.getElementById('publications-tbody');
+      if (!tbody) return;
+
+      // Guard against file:// protocol restrictions common in local direct-file opens
+      if (window.location.protocol === 'file:') {
+        renderStatusRow(
+          tbody,
+          'CSV loading requires HTTP/HTTPS (such as GitHub Pages or a local web server).',
+          true
+        );
+        return;
+      }
+
+      try {
+        const response = await fetch('./publications.csv', { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const csvText = await response.text();
+        const parsedRows = parseCsvRows(csvText);
+        const citations = extractCitations(parsedRows);
+
+        if (citations.length === 0) {
+          renderStatusRow(tbody, 'No publications listed in publications.csv.', false);
+          return;
+        }
+
+        tbody.innerHTML = '';
+        const fragment = document.createDocumentFragment();
+
+        citations.forEach((item, index) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-[#F4F7FA]/70 transition-colors';
+
+          const slCell = document.createElement('td');
+          slCell.className = 'py-4 px-4 sm:px-6 font-medium text-[#005A9C] align-top whitespace-nowrap';
+          slCell.textContent = item.slNo || String(index + 1);
+
+          const citationCell = document.createElement('td');
+          citationCell.className = 'py-4 px-4 sm:px-6 text-[#0A2540] leading-relaxed align-top';
+          citationCell.textContent = item.citation;
+
+          tr.appendChild(slCell);
+          tr.appendChild(citationCell);
+          fragment.appendChild(tr);
+        });
+
+        tbody.appendChild(fragment);
+      } catch (error) {
+        renderStatusRow(
+          tbody,
+          'Unable to load publications.csv.',
+          true
+        );
+      }
+    })();
+  </script>
+
+  
   <!-- Contact & Footer Section (Essential Details Only, No Forms) -->
   <footer id="contact" class="bg-sapphire-900 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -806,4 +1038,5 @@ Sector III, HSR Layout, Bangalore 560102, Karnataka (India)</address>
     renderCards();
   </script>
 
-</body></html>
+</body>
+</html>
