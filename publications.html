@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Publications | Finessefleet Foundation</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            sapphire: {
+              900: '#0A2540',
+              700: '#005A9C',
+              600: '#007CC3',
+              50: '#EDF6FC',
+            },
+            slatebg: '#F4F7FA',
+            amberaccent: '#E59819',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F4F7FA;
+      color: #0A2540;
+    }
+
+    h1, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Subtle focus ring for editable citation cells */
+    [contenteditable="true"]:focus {
+      outline: 2px solid #007CC3;
+      outline-offset: -2px;
+      background-color: #EDF6FC;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="antialiased bg-[#F4F7FA] text-[#0A2540] min-h-screen">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <!-- Minimal Page Title -->
+    <div class="mb-6 flex items-center justify-between border-b border-[#DCE4EE] pb-4">
+      <div class="flex items-center gap-3">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#E59819]" aria-hidden="true"></span>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0A2540]">
+          Publications
+        </h1>
+      </div>
+      <span class="text-xs font-medium uppercase tracking-wider text-[#007CC3]">
+        Finessefleet Foundation
+      </span>
+    </div>
+
+    <!-- Minimal Two-Column Publications Table -->
+    <div class="bg-white border border-[#DCE4EE] rounded-xl shadow-sm overflow-x-auto">
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr class="bg-[#0A2540] text-white text-xs sm:text-sm font-semibold tracking-wide">
+            <th scope="col" class="py-3.5 px-4 sm:px-6 w-24 sm:w-28 border-b border-[#0A2540]">
+              Sl. No.
+            </th>
+            <th scope="col" class="py-3.5 px-4 sm:px-6 border-b border-[#0A2540]">
+              Citation
+            </th>
+          </tr>
+        </thead>
+        <tbody id="publications-tbody" class="divide-y divide-[#DCE4EE] text-sm text-[#0A2540]">
+          <tr>
+            <td colspan="2" class="py-6 px-4 sm:px-6 text-center text-xs sm:text-sm text-[#005A9C]">
+              Loading publications...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    /**
+     * Parses CSV text into rows of string fields while handling quoted values,
+     * escaped quotes (""), commas and newlines inside quotes, CRLF/LF, and blank lines.
+     */
+    function parseCsvRows(csvText) {
+      const rows = [];
+      let currentRow = [];
+      let currentField = '';
+      let inQuotes = false;
+
+      // Strip UTF-8 BOM if present
+      const normalizedText = csvText.replace(/^\uFEFF/, '');
+
+      for (let i = 0; i < normalizedText.length; i++) {
+        const char = normalizedText[i];
+        const nextChar = normalizedText[i + 1];
+
+        if (inQuotes) {
+          if (char === '"' && nextChar === '"') {
+            currentField += '"';
+            i++; // Skip escaped quote
+          } else if (char === '"') {
+            inQuotes = false;
+          } else {
+            currentField += char;
+          }
+        } else {
+          if (char === '"') {
+            inQuotes = true;
+          } else if (char === ',') {
+            currentRow.push(currentField);
+            currentField = '';
+          } else if (char === '\r' && nextChar === '\n') {
+            currentRow.push(currentField);
+            rows.push(currentRow);
+            currentRow = [];
+            currentField = '';
+            i++; // Skip LF of CRLF
+          } else if (char === '\n' || char === '\r') {
+            currentRow.push(currentField);
+            rows.push(currentRow);
+            currentRow = [];
+            currentField = '';
+          } else {
+            currentField += char;
+          }
+        }
+      }
+
+      // Flush final field/row if non-empty
+      if (currentField.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentField);
+        rows.push(currentRow);
+      }
+
+      // Filter out completely empty rows
+      return rows.filter(row => row.some(cell => cell.trim().length > 0));
+    }
+
+    /**
+     * Normalizes parsed CSV rows into { slNo, citation } entries.
+     * Supports either a single citation column or two columns (Sl. No., Citation),
+     * skipping an optional header row and assigning sequential numbers when needed.
+     */
+    function extractCitations(rows) {
+      if (!Array.isArray(rows) || rows.length === 0) {
+        return [];
+      }
+
+      let startIndex = 0;
+      const firstRowCol0 = (rows[0][0] || '').trim().toLowerCase();
+      const firstRowCol1 = (rows[0][1] || '').trim().toLowerCase();
+      const isHeaderRow =
+        (firstRowCol0 === 'sl. no.' || firstRowCol0 === 'sl no' || firstRowCol0 === 'sl_no' || firstRowCol0 === 's.no' || firstRowCol0 === 'no') &&
+        (firstRowCol1 === 'citation' || firstRowCol1 === 'citations');
+
+      if (isHeaderRow || (rows[0].length === 1 && firstRowCol0 === 'citation')) {
+        startIndex = 1;
+      }
+
+      const entries = [];
+      for (let i = startIndex; i < rows.length; i++) {
+        const row = rows[i];
+        const col0 = (row[0] || '').trim();
+        const col1 = (row[1] || '').trim();
+
+        let slNo = String(entries.length + 1);
+        let citation = '';
+
+        if (row.length >= 2 && col1.length > 0) {
+          citation = col1;
+          if (col0.length > 0 && /^\d+$/.test(col0)) {
+            slNo = col0;
+          }
+        } else if (col0.length > 0) {
+          citation = col0;
+        }
+
+        if (citation.length > 0) {
+          entries.push({ slNo, citation });
+        }
+      }
+
+      return entries;
+    }
+
+    /**
+     * Renders a single minimal status/empty row inside the table body.
+     */
+    function renderStatusRow(tbody, message, isError) {
+      tbody.innerHTML = '';
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 2;
+      td.className = isError
+        ? 'py-6 px-4 sm:px-6 text-center text-xs sm:text-sm text-[#0A2540] font-medium'
+        : 'py-6 px-4 sm:px-6 text-center text-xs sm:text-sm text-[#005A9C]';
+      td.textContent = message;
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    }
+
+    /**
+     * Fetches ./publications.csv via relative path for GitHub Pages and populates the table.
+     */
+    (async function loadPublicationsFromCsv() {
+      const tbody = document.getElementById('publications-tbody');
+      if (!tbody) return;
+
+      // Guard against file:// protocol restrictions common in local direct-file opens
+      if (window.location.protocol === 'file:') {
+        renderStatusRow(
+          tbody,
+          'CSV loading requires HTTP/HTTPS (such as GitHub Pages or a local web server).',
+          true
+        );
+        return;
+      }
+
+      try {
+        const response = await fetch('./publications.csv', { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const csvText = await response.text();
+        const parsedRows = parseCsvRows(csvText);
+        const citations = extractCitations(parsedRows);
+
+        if (citations.length === 0) {
+          renderStatusRow(tbody, 'No publications listed in publications.csv.', false);
+          return;
+        }
+
+        tbody.innerHTML = '';
+        const fragment = document.createDocumentFragment();
+
+        citations.forEach((item, index) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-[#F4F7FA]/70 transition-colors';
+
+          const slCell = document.createElement('td');
+          slCell.className = 'py-4 px-4 sm:px-6 font-medium text-[#005A9C] align-top whitespace-nowrap';
+          slCell.textContent = item.slNo || String(index + 1);
+
+          const citationCell = document.createElement('td');
+          citationCell.className = 'py-4 px-4 sm:px-6 text-[#0A2540] leading-relaxed align-top';
+          citationCell.textContent = item.citation;
+
+          tr.appendChild(slCell);
+          tr.appendChild(citationCell);
+          fragment.appendChild(tr);
+        });
+
+        tbody.appendChild(fragment);
+      } catch (error) {
+        renderStatusRow(
+          tbody,
+          'Unable to load publications.csv.',
+          true
+        );
+      }
+    })();
+  </script>
+</body>
+</html>
